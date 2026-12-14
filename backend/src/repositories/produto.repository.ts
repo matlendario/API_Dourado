@@ -1,26 +1,20 @@
-import { produtosIniciais } from "../dados.ts";
-import type { Produto } from "../models/produto.ts";
-
-const produtos: Produto[] = [...produtosIniciais];
-let proximoId = Math.max(0, ...produtos.map((p) => p.id)) + 1;
-
-export function listar(): Produto[] {
+import type { Produto } from '../models/modelos.ts';
+const produtos: Produto[] = [
+  { id: 1, nome: 'Bali', preco: 899.9, descricao: 'Vila com piscina privativa e vista para o mar.', imagem: 'images/bali.jpg', categoria: 'Internacional', estoque: 1 },
+  { id: 2, nome: 'Nova York', preco: 1299.9, descricao: 'Hotel no centro de Manhattan.', imagem: 'images/nova-york.jpg', categoria: 'Internacional', estoque: 2 },
+  { id: 3, nome: 'Barcelona', preco: 999.9, descricao: 'Apartamento a duas quadras da praia.', imagem: 'images/barcelona.jpg', categoria: 'Internacional', estoque: 5 },
+  { id: 4, nome: 'São Francisco', preco: 1099.9, descricao: 'Quarto com vista para a Golden Gate.', imagem: 'images/sao-francisco.jpg', categoria: 'Internacional', estoque: 24 },
+  { id: 5, nome: 'Xique-Xique - BA', preco: 199.9, descricao: 'Pousada na beira do Rio São Francisco.', imagem: 'images/xique-xique.jpg', categoria: 'Nacional', estoque: 7 },
+  { id: 6, nome: 'Boituva', preco: 149.9, descricao: 'Chalé perto do centro de paraquedismo.', imagem: 'images/boituva.jpg', categoria: 'Nacional', estoque: 0 },
+];
+export function listar() {
   return produtos;
 }
-
-export function buscarPorId(id: number): Produto | undefined {
+export function buscar(id: number) {
   return produtos.find((p) => p.id === id);
 }
-
-export function criar(dados: Omit<Produto, "id">): Produto {
-  const produto: Produto = { id: proximoId++, ...dados };
+export function salvar(dados: Omit<Produto, 'id'>) {
+  const produto = { id: produtos.length + 1, ...dados };
   produtos.push(produto);
   return produto;
-}
-
-export function remover(id: number): boolean {
-  const i = produtos.findIndex((p) => p.id === id);
-  if (i === -1) return false;
-  produtos.splice(i, 1);
-  return true;
 }

@@ -1,0 +1,14 @@
+<article>
+  <img [src]="produto().imagem" [alt]="produto().nome" />
+  <small>{{ produto().categoria }}</small>
+  <h3>{{ produto().nome }}</h3>
+  <p>{{ produto().descricao }}</p>
+  @switch (produto().estoque) {
+    @case (0) { <p><strong>Esgotado</strong></p> }
+    @default { <p>Noites livres: {{ produto().estoque }}</p> }
+  }
+  <footer>
+    <strong>{{ produto().preco | currency }} <small>/ noite</small></strong>
+    <button (click)="adicionar.emit(produto())" [disabled]="produto().estoque === 0">+</button>
+  </footer>
+</article>

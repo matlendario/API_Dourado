@@ -1,0 +1,11 @@
+<h1>Reserve sua acomodação agora mesmo!</h1>
+<p>Os melhores preços. A melhor experiência para você e sua família.</p>
+@if (produtos() === null) {
+  <p>Erro ao carregar as hospedagens. A API está ligada?</p>
+} @else {
+  <section>
+    @for (produto of produtos(); track produto.id) {
+      <app-card-produto [produto]="produto" (adicionar)="sessao.mudar($event, 1)" />
+    }
+  </section>
+}

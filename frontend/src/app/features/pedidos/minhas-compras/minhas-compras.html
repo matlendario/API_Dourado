@@ -1,0 +1,11 @@
+<h1>Minhas compras</h1>
+@for (pedido of pedidos(); track pedido.id) {
+  <article>
+    <h3>Pedido #{{ pedido.id }} <mark>{{ pedido.status }}</mark></h3>
+    <small>{{ pedido.data | date: 'dd/MM/yyyy HH:mm' }}</small>
+    @for (item of pedido.itens; track item.nome) {
+      <p>{{ item.nome }} · {{ item.quantidade }} noite(s)</p>
+    }
+    <strong>Total: {{ pedido.total | currency }}</strong>
+  </article>
+}

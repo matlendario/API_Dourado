@@ -1,0 +1,15 @@
+<h1>Pagamento</h1>
+<form #form="ngForm" (ngSubmit)="finalizar()">
+  <label>Nome <input name="nome" [(ngModel)]="dados.nome" required /></label>
+  <label>Endereço <input name="endereco" [(ngModel)]="dados.endereco" required /></label>
+  <fieldset>
+    <label><input type="radio" name="pagamento" value="cartao" [(ngModel)]="dados.formaPagamento" /> Cartão</label>
+    <label><input type="radio" name="pagamento" value="boleto" [(ngModel)]="dados.formaPagamento" /> Boleto</label>
+    <label><input type="radio" name="pagamento" value="pix" [(ngModel)]="dados.formaPagamento" /> Pix</label>
+  </fieldset>
+  @if (erro()) {
+    <p>{{ erro() }}</p>
+  }
+  <h2>Total: {{ sessao.total() | currency }}</h2>
+  <button [disabled]="form.invalid">Finalizar compra</button>
+</form>

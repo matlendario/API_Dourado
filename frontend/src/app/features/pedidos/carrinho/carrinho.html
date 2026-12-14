@@ -1,0 +1,19 @@
+<h1>Seu carrinho</h1>
+<section>
+  @for (item of sessao.itens(); track item.produto.id) {
+    <article>
+      <img [src]="item.produto.imagem" [alt]="item.produto.nome" />
+      <h3>{{ item.produto.nome }}</h3>
+      <button (click)="sessao.mudar(item.produto, -1)">-</button>
+      <span>{{ item.quantidade }} noite(s)</span>
+      <button (click)="sessao.mudar(item.produto, 1)" [disabled]="item.quantidade >= item.produto.estoque">+</button>
+      <strong>{{ item.produto.preco * item.quantidade | currency }}</strong>
+    </article>
+  } @empty {
+    <p>Seu carrinho está vazio.</p>
+  }
+</section>
+<aside>
+  <p><strong>Total</strong> <strong>{{ sessao.total() | currency }}</strong></p>
+  <button routerLink="/checkout" [disabled]="sessao.itens().length === 0">Ir para o checkout</button>
+</aside>

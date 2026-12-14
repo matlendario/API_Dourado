@@ -1,0 +1,20 @@
+<h1>Hospedagens</h1>
+<form #form="ngForm" (ngSubmit)="salvar(form)">
+  <label>Nome <input name="nome" [(ngModel)]="novo.nome" required /></label>
+  <label>Categoria
+    <select name="categoria" [(ngModel)]="novo.categoria">
+      <option>Nacional</option>
+      <option>Internacional</option>
+    </select>
+  </label>
+  <label>Preço por noite <input name="preco" type="number" [(ngModel)]="novo.preco" required min="1" /></label>
+  <label>Noites livres <input name="estoque" type="number" [(ngModel)]="novo.estoque" required min="0" /></label>
+  <label>Descrição <input name="descricao" [(ngModel)]="novo.descricao" /></label>
+  <button [disabled]="form.invalid">Cadastrar hospedagem</button>
+</form>
+<table>
+  <tr><th>Nome</th><th>Categoria</th><th>Preço</th><th>Noites livres</th></tr>
+  @for (p of produtos(); track p.id) {
+    <tr><td>{{ p.nome }}</td><td>{{ p.categoria }}</td><td>{{ p.preco | currency }}</td><td>{{ p.estoque }}</td></tr>
+  }
+</table>

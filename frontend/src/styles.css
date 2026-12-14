@@ -1,1 +1,112 @@
-/* You can add global styles to this file, and also import other style files */
+/* Tripando: CSS do site inteiro.
+   Não tem class no HTML: o estilo vai pelas tags e pelos nomes dos componentes (app-...). */
+:root {
+  --verde: #1f2d2b;
+  --verde-claro: #e8efec;
+  --laranja: #d1502b;
+  --laranja-claro: #fbe9e1;
+  --creme: #f3ebe1;
+  --fundo: #f6f5f2;
+  --borda: #e6e2da;
+  --texto: #1f2d2b;
+  --suave: #6b706d;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 15px/1.5 'Segoe UI', system-ui, Roboto, Arial, sans-serif; }
+a { color: inherit; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 20px; letter-spacing: -0.5px; }
+h1 + p { color: var(--suave); margin: -14px 0 24px; }
+h2 { font-size: 18px; margin: 0 0 8px; }
+h3 { font-size: 16px; margin: 0; }
+main { max-width: 1120px; margin: 0 auto; padding: 32px; }
+
+/* ---------- Barra superior ---------- */
+app-root > header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 28px;
+  padding: 14px 32px; background: var(--verde);
+}
+app-root > header a { color: #c9d3d0; text-decoration: none; }
+app-root > header > a:first-child { font-size: 28px; font-weight: 700; color: #fff; letter-spacing: -1px; }
+app-root > header nav { display: flex; align-items: center; gap: 4px; flex: 1; }
+app-root > header nav a { padding: 6px 12px; border-radius: 9px; }
+app-root > header nav a:hover { background: #2f403d; color: #fff; }
+app-root > header nav a[href="/minha-conta"] { margin-left: auto; color: #fff; font-weight: 600; }
+app-root > header > a:last-child { font-size: 22px; }
+app-root > header > a:last-child span {
+  display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 999px; vertical-align: top;
+  background: var(--laranja); color: #fff; font-size: 12px; font-weight: 700; text-align: center;
+}
+
+/* ---------- Cartões, botões e formulários (todas as telas) ---------- */
+article, form, aside, table { background: #fff; border: 1px solid var(--borda); border-radius: 14px; }
+button {
+  background: var(--laranja); color: #fff; border: 0; border-radius: 10px;
+  padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer;
+}
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; padding: 24px; max-width: 760px; }
+form > :is(fieldset, p, small, button, h2) { grid-column: 1 / -1; }
+form > button { justify-self: end; }
+form > p { margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--laranja-claro); }
+form > small { color: #b83a1c; margin-top: -10px; }
+label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+input, select { font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid var(--borda); border-radius: 10px; background: #fff; }
+input:focus, select:focus { outline: 2px solid var(--laranja); outline-offset: -1px; }
+input.ng-invalid.ng-touched { border-color: #b83a1c; }
+input:disabled { background: var(--fundo); color: var(--suave); }
+input[type=radio] { accent-color: var(--laranja); }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+legend { font-weight: 600; margin-bottom: 8px; }
+fieldset label { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--borda); border-radius: 10px; font-weight: 500; }
+fieldset label:has(:checked) { border-color: var(--verde); background: var(--verde-claro); }
+
+aside { display: grid; gap: 12px; align-content: start; padding: 24px; }
+aside p { display: flex; justify-content: space-between; gap: 12px; margin: 0; }
+aside a { text-align: center; }
+
+table { width: 100%; margin-top: 24px; border-spacing: 0; overflow: hidden; }
+th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--borda); }
+th { background: #fafaf8; color: var(--suave); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+tr:last-child td { border-bottom: 0; }
+
+mark { margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: var(--laranja-claro); color: var(--laranja); font-size: 12px; vertical-align: middle; }
+
+/* ---------- Catálogo e card ---------- */
+app-card-produto small:first-of-type {
+  color: var(--suave); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+}
+app-catalogo > section { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+
+app-card-produto article { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+app-card-produto img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+app-card-produto article > :not(img, footer) { margin: 4px 16px 0; }
+app-card-produto article > small { margin-top: 14px; }
+app-card-produto p { color: var(--suave); font-size: 14px; }
+app-card-produto footer { margin-top: auto; padding: 12px 16px 16px; display: flex; align-items: center; gap: 12px; }
+app-card-produto footer strong { flex: 1; font-size: 17px; }
+app-card-produto footer small { color: var(--suave); font-weight: 400; font-size: 13px; }
+app-card-produto footer button { background: var(--verde); padding: 4px 12px; font-size: 18px; border-radius: 8px; }
+
+/* ---------- Carrinho (duas colunas) ---------- */
+app-carrinho { display: grid; grid-template-columns: 1fr 340px; gap: 0 24px; align-items: start; }
+app-carrinho > h1 { grid-column: 1 / -1; }
+app-carrinho section { display: grid; gap: 12px; }
+app-carrinho article { display: grid; grid-template-columns: 88px 1fr auto auto auto 110px; align-items: center; gap: 12px; padding: 12px; }
+app-carrinho article img { width: 88px; height: 66px; object-fit: cover; border-radius: 8px; }
+app-carrinho article > strong { text-align: right; }
+app-carrinho article button { background: none; color: var(--texto); border: 1px solid var(--borda); padding: 4px 12px; }
+
+/* ---------- Minhas compras ---------- */
+app-minhas-compras article { display: grid; gap: 4px; padding: 20px 24px; margin-bottom: 16px; }
+app-minhas-compras article p { margin: 0; }
+app-minhas-compras small { color: var(--suave); margin-bottom: 8px; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 800px) {
+  app-root > header { flex-wrap: wrap; gap: 12px; padding: 12px 16px; }
+  main { padding: 20px 16px; }
+  form, app-carrinho { grid-template-columns: 1fr; }
+}

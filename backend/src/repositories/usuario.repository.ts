@@ -1,23 +1,13 @@
-import { usuariosIniciais } from "../dados.ts";
-import type { Usuario } from "../models/usuario.ts";
-
-const usuarios: Usuario[] = [...usuariosIniciais];
-let proximoId = Math.max(0, ...usuarios.map((u) => u.id)) + 1;
-
-export function listar(): Usuario[] {
-  return usuarios;
-}
-
-export function buscarPorId(id: number): Usuario | undefined {
+import type { Usuario } from '../models/modelos.ts';
+const usuarios: Usuario[] = [];
+export function buscar(id: number) {
   return usuarios.find((u) => u.id === id);
 }
-
-export function buscarPorEmail(email: string): Usuario | undefined {
+export function buscarPorEmail(email: string) {
   return usuarios.find((u) => u.email === email);
 }
-
-export function criar(dados: Omit<Usuario, "id">): Usuario {
-  const usuario: Usuario = { id: proximoId++, ...dados };
+export function salvar(dados: Omit<Usuario, 'id'>) {
+  const usuario = { id: usuarios.length + 1, ...dados };
   usuarios.push(usuario);
   return usuario;
 }
