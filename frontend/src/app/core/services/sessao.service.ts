@@ -21,4 +21,11 @@ export class SessaoService {
       : [...this.itens(), { produto, quantidade: noites }];
     this.itens.set(lista.filter((i) => i.quantidade > 0)); // lista nova: o signal percebe a mudança
   }
+  reservar(produto: Produto) {
+    if (!this.itens().some((i) => i.produto.id === produto.id)) this.mudar(produto, 1);
+  }
+  sair() {
+    this.usuario.set(null);
+    this.itens.set([]);
+  }
 }

@@ -8,6 +8,9 @@
       <span>{{ item.quantidade }} noite(s)</span>
       <button (click)="sessao.mudar(item.produto, 1)" [disabled]="item.quantidade >= item.produto.estoque">+</button>
       <strong>{{ item.produto.preco * item.quantidade | currency }}</strong>
+      @if (item.quantidade >= item.produto.estoque) {
+        <small>Limite: {{ item.produto.estoque }} noite(s) livre(s) nessa hospedagem</small>
+      }
     </article>
   } @empty {
     <p>Seu carrinho está vazio.</p>

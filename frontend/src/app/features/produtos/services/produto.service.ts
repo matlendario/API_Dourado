@@ -12,4 +12,7 @@ export class ProdutoService {
   criar(produto: Omit<Produto, 'id'>) {
     return this.http.post<Produto>(`${API}/produtos`, produto);
   }
+  remover(id: number, usuarioId: number) {
+    return this.http.delete(`${API}/produtos/${id}`, { params: { usuarioId } }); // /produtos/7?usuarioId=1
+  }
 }

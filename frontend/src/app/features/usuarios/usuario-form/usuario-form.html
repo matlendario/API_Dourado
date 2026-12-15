@@ -1,13 +1,16 @@
-<h1>{{ minhaConta ? 'Minha conta' : 'Cadastrar usuário' }}</h1>
+<h1>{{ minhaConta ? 'Minha conta' : 'Entrar ou cadastrar' }}</h1>
 <form #form="ngForm" (ngSubmit)="salvar(form)">
+  <label>E-mail <input name="email" type="email" [(ngModel)]="dados.email" required email #email="ngModel" [disabled]="minhaConta" /></label>
+  @if (!minhaConta) {
+    <button type="button" (click)="entrar()" [disabled]="email.invalid">Entrar</button>
+  }
   <label>Nome <input name="nome" [(ngModel)]="dados.nome" required minlength="3" #nome="ngModel" /></label>
   @if (nome.invalid && nome.touched) {
     <small>O nome precisa ter pelo menos 3 letras.</small>
   }
-  <label>E-mail <input name="email" type="email" [(ngModel)]="dados.email" required email [disabled]="minhaConta" /></label>
   <label>Telefone <input name="telefone" [(ngModel)]="dados.telefone" required /></label>
   @if (mensagem()) {
     <p>{{ mensagem() }}</p>
   }
-  <button [disabled]="form.invalid">Salvar</button>
+  <button [disabled]="form.invalid">{{ minhaConta ? 'Salvar' : 'Cadastrar' }}</button>
 </form>

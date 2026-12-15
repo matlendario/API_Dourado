@@ -6,6 +6,7 @@ export interface Produto {
   imagem: string;
   categoria: string;
   estoque: number; // noites livres
+  usuarioId?: number; // quem cadastrou (as 6 da loja não têm)
 }
 export interface Usuario {
   id: number;

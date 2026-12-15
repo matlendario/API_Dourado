@@ -10,11 +10,14 @@
   <label>Preço por noite <input name="preco" type="number" [(ngModel)]="novo.preco" required min="1" /></label>
   <label>Noites livres <input name="estoque" type="number" [(ngModel)]="novo.estoque" required min="0" /></label>
   <label>Descrição <input name="descricao" [(ngModel)]="novo.descricao" /></label>
+  <label>Imagem (link) <input name="imagem" [(ngModel)]="novo.imagem" placeholder="https://..." /></label>
   <button [disabled]="form.invalid">Cadastrar hospedagem</button>
 </form>
 <table>
-  <tr><th>Nome</th><th>Categoria</th><th>Preço</th><th>Noites livres</th></tr>
+  <tr><th>Nome</th><th>Categoria</th><th>Preço</th><th>Noites livres</th><th></th></tr>
   @for (p of produtos(); track p.id) {
-    <tr><td>{{ p.nome }}</td><td>{{ p.categoria }}</td><td>{{ p.preco | currency }}</td><td>{{ p.estoque }}</td></tr>
+    <tr><td>{{ p.nome }}</td><td>{{ p.categoria }}</td><td>{{ p.preco | currency }}</td><td>{{ p.estoque }}</td>
+      <td>@if (p.usuarioId && p.usuarioId === sessao.usuario()?.id) { <button (click)="remover(p.id)">Remover</button> }</td>
+    </tr>
   }
 </table>

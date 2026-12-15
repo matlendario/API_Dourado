@@ -8,7 +8,7 @@ import { ProdutosAdmin } from './features/produtos/produtos-admin/produtos-admin
 import { Catalogo } from './features/produtos/catalogo/catalogo';
 export const routes: Routes = [
   { path: '', component: Catalogo },
-  { path: 'usuarios', component: UsuarioForm },
+  { path: 'entrar', component: UsuarioForm },
   { path: 'minha-conta', component: UsuarioForm },
   { path: 'produtos', component: ProdutosAdmin },
   { path: 'carrinho', component: Carrinho },

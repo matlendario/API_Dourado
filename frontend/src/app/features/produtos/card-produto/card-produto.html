@@ -9,6 +9,6 @@
   }
   <footer>
     <strong>{{ produto().preco | currency }} <small>/ noite</small></strong>
-    <button (click)="adicionar.emit(produto())" [disabled]="produto().estoque === 0">+</button>
+    <button routerLink="/carrinho" (click)="reservar.emit(produto())" [disabled]="produto().estoque === 0">Reservar</button>
   </footer>
 </article>

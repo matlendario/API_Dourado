@@ -7,6 +7,7 @@ const produtos: Produto[] = [
   { id: 5, nome: 'Xique-Xique - BA', preco: 199.9, descricao: 'Pousada na beira do Rio São Francisco.', imagem: 'images/xique-xique.jpg', categoria: 'Nacional', estoque: 7 },
   { id: 6, nome: 'Boituva', preco: 149.9, descricao: 'Chalé perto do centro de paraquedismo.', imagem: 'images/boituva.jpg', categoria: 'Nacional', estoque: 0 },
 ];
+let ultimoId = produtos.length; // id nunca se repete, mesmo depois de remover
 export function listar() {
   return produtos;
 }
@@ -14,7 +15,10 @@ export function buscar(id: number) {
   return produtos.find((p) => p.id === id);
 }
 export function salvar(dados: Omit<Produto, 'id'>) {
-  const produto = { id: produtos.length + 1, ...dados };
+  const produto = { id: ++ultimoId, ...dados };
   produtos.push(produto);
   return produto;
+}
+export function remover(id: number) {
+  produtos.splice(produtos.findIndex((p) => p.id === id), 1);
 }

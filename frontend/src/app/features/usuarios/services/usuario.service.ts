@@ -8,6 +8,9 @@ export class UsuarioService {
   criar(dados: Omit<Usuario, 'id'>) {
     return this.http.post<Usuario>(`${API}/usuarios`, dados);
   }
+  entrar(email: string) {
+    return this.http.post<Usuario>(`${API}/login`, { email });
+  }
   atualizar(id: number, dados: Omit<Usuario, 'id'>) {
     return this.http.put<Usuario>(`${API}/usuarios/${id}`, dados);
   }

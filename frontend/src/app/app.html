@@ -2,11 +2,13 @@
   <a routerLink="/">tripando</a>
   <nav>
     <a routerLink="/">Catálogo</a>
-    <a routerLink="/usuarios">Usuários</a>
-    <a routerLink="/produtos">Produtos</a>
     @if (sessao.usuario(); as usuario) {
+      <a routerLink="/produtos">Produtos</a>
       <a routerLink="/minhas-compras">Minhas compras</a>
       <a routerLink="/minha-conta">{{ usuario.nome }}</a>
+      <a routerLink="/" (click)="sessao.sair()">Sair</a>
+    } @else {
+      <a routerLink="/entrar">Entrar</a>
     }
   </nav>
   <a routerLink="/carrinho">🛒 <span>{{ sessao.quantidade() }}</span></a>

@@ -5,6 +5,11 @@ export function criar(dados: Omit<Usuario, 'id'>) {
   if (usuarioRepository.buscarPorEmail(dados.email)) throw { status: 409, erro: 'E-mail já cadastrado' };
   return usuarioRepository.salvar({ nome: dados.nome, email: dados.email, telefone: dados.telefone });
 }
+export function entrar(email: string) {
+  const usuario = usuarioRepository.buscarPorEmail(email);
+  if (!usuario) throw { status: 404, erro: 'E-mail não cadastrado' };
+  return usuario;
+}
 export function atualizar(id: number, dados: Omit<Usuario, 'id'>) {
   const usuario = usuarioRepository.buscar(id);
   if (!usuario) throw { status: 404, erro: 'Usuário não encontrado' };

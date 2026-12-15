@@ -1,6 +1,7 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
+import { SessaoService } from '../../../core/services/sessao.service';
 import { Produto } from '../../../model/modelos';
 import { ProdutoService } from '../services/produto.service';
 @Component({
@@ -11,6 +12,7 @@ import { ProdutoService } from '../services/produto.service';
 })
 export class ProdutosAdmin {
   private produtoService = inject(ProdutoService);
+  sessao = inject(SessaoService);
   produtos = signal<Produto[]>([]);
   novo = { nome: '', categoria: 'Nacional', preco: 100, estoque: 1, descricao: '', imagem: '' };
   constructor() {
@@ -20,9 +22,12 @@ export class ProdutosAdmin {
     this.produtoService.listar().subscribe((lista) => this.produtos.set(lista ?? []));
   }
   salvar(form: NgForm) {
-    this.produtoService.criar(this.novo).subscribe(() => {
+    this.produtoService.criar({ ...this.novo, usuarioId: this.sessao.usuario()?.id }).subscribe(() => {
       form.resetForm({ categoria: 'Nacional', preco: 100, estoque: 1, descricao: '' });
       this.carregar();
     });
+  }
+  remover(id: number) {
+    this.produtoService.remover(id, this.sessao.usuario()!.id).subscribe(() => this.carregar());
   }
 }

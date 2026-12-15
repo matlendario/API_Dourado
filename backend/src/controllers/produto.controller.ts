@@ -6,3 +6,7 @@ export function listar(req: Request, res: Response) {
 export function criar(req: Request, res: Response) {
   res.status(201).json(produtoService.criar(req.body));
 }
+export function remover(req: Request, res: Response) {
+  produtoService.remover(Number(req.params.id), Number(req.query.usuarioId));
+  res.status(204).end(); // 204: deu certo, sem conteúdo
+}
